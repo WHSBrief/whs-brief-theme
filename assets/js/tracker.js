@@ -64,10 +64,20 @@
         }
     }
 
+    // 2026-12-07: the weekly brief carries ongoing items over from week to
+    // week, so the same story appeared several times here (541 rows, 390
+    // distinct links), and sorting by commencement date pinned future-dated
+    // items (years ahead) to the top of "Recently added". #wbd-tracker-source
+    // holds the #tracker posts newest week first (published_at desc, see
+    // tracker.hbs), so walking it in document order and keeping only the
+    // first occurrence of each source link gives one entry per change, from
+    // its newest week, already ordered by the week it was added. Same fix as
+    // hr-brief-theme's hrb-tracker.js.
     var items = source.querySelectorAll('.wbd-tracker-item');
     var cutoff = new Date();
     cutoff.setFullYear(cutoff.getFullYear() - 1);
 
+    var seen = {};
     var list = [];
     var i;
     for (i = 0; i < items.length; i++) {
@@ -76,7 +86,13 @@
         var dateStr = el.getAttribute('data-date') || '';
         var status = el.getAttribute('data-status') || '';
         var date = dateStr ? new Date(dateStr) : null;
+        var link = el.querySelector('a');
+        var key = (link && link.getAttribute('href')) || el.textContent.trim();
 
+        if (seen[key]) {
+            continue;
+        }
+        seen[key] = true;
         if (isJurisdictionPage && jur !== pageJur) {
             continue;
         }
@@ -85,12 +101,6 @@
         }
         list.push({ el: el, jur: jur, date: date, dateStr: dateStr, status: status });
     }
-
-    list.sort(function(a, b) {
-        var ta = a.date ? a.date.getTime() : 0;
-        var tb = b.date ? b.date.getTime() : 0;
-        return tb - ta;
-    });
 
     function buildRow(entry) {
         var row = document.createElement('div');
