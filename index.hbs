@@ -32,6 +32,8 @@ into the {body} of the default.hbs template --}}
 <main id="site-main" class="site-main outer">
 <div class="inner posts">
 
+    {{> "home-signup"}}
+
     <div class="post-feed">
         {{#foreach posts}}
             {{!-- WHS Brief: homepage shows free content only — #brief posts

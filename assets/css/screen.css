@@ -4142,3 +4142,160 @@ html.dark-mode .tracker-post-cta-head {
 .tracker-post-cta-btn:hover {
     opacity: 0.9;
 }
+
+/* ------------------------------------------------------------------ */
+/* Homepage sign-up panel (partials/home-signup.hbs)                   */
+/* ------------------------------------------------------------------ */
+
+.home-signup {
+    margin: 0 auto max(6vmin, 40px);
+    padding: clamp(24px, 5vmin, 44px) clamp(20px, 5vmin, 48px);
+    max-width: 760px;
+    text-align: center;
+    background: var(--color-lightgrey, #f6f7f8);
+    border: 1px solid var(--color-border, #e1e3e5);
+    border-radius: 8px;
+}
+
+.home-signup-title {
+    margin: 0 0 12px;
+    font-size: clamp(2.4rem, 4.5vw, 3.2rem);
+    font-weight: 800;
+    line-height: 1.2;
+}
+
+.has-serif-title:not([class*=" gh-font-heading"]):not([class^="gh-font-heading"]) .home-signup-title {
+    font-family: var(--gh-font-heading, var(--font-serif));
+}
+
+.home-signup-lead {
+    margin: 0 auto 16px;
+    max-width: 580px;
+    font-size: 1.8rem;
+    line-height: 1.5;
+    color: var(--color-secondary-text);
+}
+
+.home-signup-points {
+    display: inline-block;
+    margin: 0 auto 20px;
+    padding: 0;
+    text-align: left;
+    list-style: none;
+    font-size: 1.6rem;
+    line-height: 1.6;
+}
+
+.home-signup-points li {
+    position: relative;
+    margin: 0;
+    padding-left: 24px;
+}
+
+.home-signup-points li::before {
+    content: "✓";
+    position: absolute;
+    left: 0;
+    font-weight: 700;
+    color: var(--ghost-accent-color);
+}
+
+.home-signup-label {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+}
+
+.home-signup-row {
+    display: flex;
+    gap: 8px;
+    max-width: 500px;
+    margin: 0 auto;
+}
+
+.home-signup-input {
+    flex: 1;
+    min-width: 0;
+    padding: 12px 15px;
+    font-size: 1.7rem;
+    color: var(--color-darkgrey);
+    background: #fff;
+    border: 1px solid var(--color-border, #e1e3e5);
+    border-radius: 6px;
+}
+
+.home-signup-button {
+    flex-shrink: 0;
+    padding: 12px 20px;
+    font-size: 1.6rem;
+    font-weight: 600;
+    color: #fff;
+    background: var(--ghost-accent-color);
+    border: 0;
+    border-radius: 6px;
+    cursor: pointer;
+}
+
+.home-signup-button:hover {
+    opacity: 0.9;
+}
+
+.home-signup-button-loading,
+.home-signup-message {
+    display: none;
+}
+
+.home-signup-form.loading .home-signup-button-text {
+    display: none;
+}
+
+.home-signup-form.loading .home-signup-button-loading {
+    display: inline;
+}
+
+.home-signup-message {
+    margin: 12px 0 0;
+    font-size: 1.5rem;
+}
+
+.home-signup-form.success .home-signup-success,
+.home-signup-form.error .home-signup-error {
+    display: block;
+}
+
+.home-signup-form.success .home-signup-row {
+    display: none;
+}
+
+.home-signup-error {
+    color: var(--color-red, #c0392b);
+}
+
+.home-signup-small {
+    margin: 14px 0 0;
+    font-size: 1.4rem;
+    color: var(--color-secondary-text);
+}
+
+.home-signup-small a {
+    color: var(--ghost-accent-color);
+    text-decoration: underline;
+}
+
+@media (max-width: 500px) {
+    .home-signup-row {
+        flex-direction: column;
+    }
+}
+
+html.dark-mode .home-signup {
+    background: var(--color-darkmode, #151719);
+}
+
+@media (prefers-color-scheme: dark) {
+    html.auto-color .home-signup {
+        background: var(--color-darkmode, #151719);
+    }
+}

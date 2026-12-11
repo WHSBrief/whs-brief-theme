@@ -1,0 +1,37 @@
+{{!-- WHS Brief: homepage sign-up panel, shown above the post feed to
+visitors who aren't signed in. Added 2026-12 after a site audit found the
+homepage had no sign-up prompt in the page body (only the header button and
+a footer link) and the "audit trail" value proposition lived only in meta
+tags. Uses Ghost's built-in members form, so a valid email creates a member
+and Ghost emails them a confirmation link. Ghost adds .loading / .success /
+.error to the form, which the CSS uses to show the right message. --}}
+{{#if @site.members_enabled}}
+{{#unless @member}}
+{{#unless @site.members_invite_only}}
+<section class="home-signup" aria-labelledby="home-signup-title">
+    <div class="home-signup-inner">
+        <h2 id="home-signup-title" class="home-signup-title">Know what changed in WHS law this week</h2>
+        <p class="home-signup-lead">One email a week covering new laws, regulations, Standards and court decisions across all nine Australian jurisdictions and New Zealand.</p>
+        <ul class="home-signup-points">
+            <li>Each change tagged in force, upcoming or proposed</li>
+            <li>Sorted by jurisdiction, so you only read what applies to you</li>
+            <li>A dated record you can keep as evidence of due diligence</li>
+        </ul>
+        <form class="home-signup-form" data-members-form="signup">
+            <label class="home-signup-label" for="home-signup-email">Email address</label>
+            <div class="home-signup-row">
+                <input id="home-signup-email" class="home-signup-input" data-members-email type="email" autocomplete="email" placeholder="you@company.com.au" required>
+                <button class="home-signup-button" type="submit">
+                    <span class="home-signup-button-text">Get the brief</span>
+                    <span class="home-signup-button-loading">Sending…</span>
+                </button>
+            </div>
+            <p class="home-signup-message home-signup-success" role="status">Nearly there. Check your inbox and click the link to confirm.</p>
+            <p class="home-signup-message home-signup-error" role="alert">Something went wrong. Please check your email address and try again.</p>
+        </form>
+        <p class="home-signup-small">Already subscribed? <a href="#/portal/signin" data-portal="signin">Sign in</a></p>
+    </div>
+</section>
+{{/unless}}
+{{/unless}}
+{{/if}}
