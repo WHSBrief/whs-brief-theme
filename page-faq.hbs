@@ -86,8 +86,8 @@ JavaScript and work with a keyboard and screen readers out of the box. --}}
                 <summary>Is WHS Brief free?</summary>
                 <div class="wbd-faq-answer">
                     <p>There's a free subscription and a paid one.</p>
-                    <p><strong>Free subscribers</strong> get the weekly email summary of WHS changes, our blog articles, the full Change Tracker, and our free WHS template pack (WHS policy, risk assessment, SWMS and incident register).</p>
-                    <p><strong>Paid subscribers</strong> also get the full weekly brief with analysis of what each change means for you, the Monthly WHS Industry Brief, the complete Change Register by jurisdiction, and a dated archive of every brief.</p>
+                    <p><strong>Free subscribers</strong> can read our blog articles and see the full Change Tracker when signed in.</p>
+                    <p><strong>Paid subscribers</strong> also get the weekly WHS Brief with analysis of what each change means for you, the Monthly WHS Industry Brief, the complete Change Register by jurisdiction, and a dated archive of every brief.</p>
                 </div>
             </details>
 
@@ -150,7 +150,7 @@ JavaScript and work with a keyboard and screen readers out of the box. --}}
             <details class="wbd-faq-item">
                 <summary>How often is WHS Brief published?</summary>
                 <div class="wbd-faq-answer">
-                    <p>The WHS Brief comes out weekly. Paid subscribers also get the Monthly WHS Industry Brief. Blog articles on prosecutions, regulator activity and practical compliance are published throughout the week.</p>
+                    <p>The WHS Brief comes out weekly and the WHS Industry Brief comes out monthly. Both are for paid subscribers. Blog articles on prosecutions, regulator activity and practical compliance are published throughout the week.</p>
                 </div>
             </details>
         </section>
@@ -164,7 +164,7 @@ JavaScript and work with a keyboard and screen readers out of the box. --}}
         {{#unless @member.paid}}
             <div class="wbd-tracker-cta wbd-faq-cta">
                 <p class="wbd-tracker-cta-head">Stay across every WHS change</p>
-                <p class="wbd-tracker-cta-body">{{#if @member}}Upgrade for the full weekly brief with analysis, the Monthly Industry Brief and the complete Change Register.{{else}}Get the weekly summary of WHS changes across Australia and New Zealand. It's free to start.{{/if}}</p>
+                <p class="wbd-tracker-cta-body">{{#if @member}}Upgrade for the weekly WHS Brief with analysis, the Monthly Industry Brief and the complete Change Register.{{else}}Subscribe free to see the full Change Tracker, or choose a paid plan for the weekly WHS Brief.{{/if}}</p>
                 {{#if @member}}
                     <a class="wbd-tracker-cta-btn" href="#/portal/account/plans" data-portal="account/plans">See paid plans</a>
                 {{else}}
@@ -211,7 +211,7 @@ JavaScript and work with a keyboard and screen readers out of the box. --}}
         {
             "@type": "Question",
             "name": "Is WHS Brief free?",
-            "acceptedAnswer": {"@type": "Answer", "text": "There's a free subscription and a paid one. Free subscribers get the weekly email summary of WHS changes, our blog articles, the full Change Tracker, and our free WHS template pack (WHS policy, risk assessment, SWMS and incident register). Paid subscribers also get the full weekly brief with analysis of what each change means for you, the Monthly WHS Industry Brief, the complete Change Register by jurisdiction, and a dated archive of every brief."}
+            "acceptedAnswer": {"@type": "Answer", "text": "There's a free subscription and a paid one. Free subscribers can read our blog articles and see the full Change Tracker when signed in. Paid subscribers also get the weekly WHS Brief with analysis of what each change means for you, the Monthly WHS Industry Brief, the complete Change Register by jurisdiction, and a dated archive of every brief."}
         },
         {
             "@type": "Question",
@@ -251,7 +251,7 @@ JavaScript and work with a keyboard and screen readers out of the box. --}}
         {
             "@type": "Question",
             "name": "How often is WHS Brief published?",
-            "acceptedAnswer": {"@type": "Answer", "text": "The WHS Brief comes out weekly. Paid subscribers also get the Monthly WHS Industry Brief. Blog articles on prosecutions, regulator activity and practical compliance are published throughout the week."}
+            "acceptedAnswer": {"@type": "Answer", "text": "The WHS Brief comes out weekly and the WHS Industry Brief comes out monthly. Both are for paid subscribers. Blog articles on prosecutions, regulator activity and practical compliance are published throughout the week."}
         }
     ]
 }
