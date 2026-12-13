@@ -1,0 +1,257 @@
+{{!< default}}
+{{!-- WHS Brief: Frequently asked questions (/faq/).
+
+How this is wired:
+  - Ghost applies page-{slug}.hbs automatically, so this template is used by
+    any Ghost PAGE whose URL slug is "faq". Create the page in Ghost Admin >
+    Pages, set its URL to "faq" and publish it. No routes.yaml change needed.
+  - The page's own title and excerpt (if set) fill the masthead. Anything
+    typed in the page body in Ghost Admin shows below the questions, which
+    is handy for a short "still have a question?" note without a theme
+    change.
+  - The questions themselves live in this file so the FAQPage structured
+    data below is rendered server-side, where every crawler (including AI
+    search tools that don't run JavaScript) can read it.
+
+KEEP THE TWO COPIES IN SYNC: each question appears once as visible
+<details> markup and once in the JSON-LD block at the bottom. Google
+requires the structured data to match what's visible on the page. If you
+add, remove or reword a question, change both.
+
+Answers use <details>/<summary>, so they open and close with no
+JavaScript and work with a keyboard and screen readers out of the box. --}}
+
+{{#post}}
+<main id="site-main" class="site-main outer">
+<div class="inner posts">
+
+    <div class="whs-brief-doc wbd-faq">
+        <div class="wbd-masthead">
+            <p class="wbd-eyebrow">WHS Brief — Help</p>
+            <h1>{{title}}</h1>
+            <p class="wbd-dek">{{#if custom_excerpt}}{{custom_excerpt}}{{else}}Plain answers about what WHS Brief covers, where the information comes from, and how free and paid subscriptions work.{{/if}}</p>
+        </div>
+
+        <nav class="wbd-toc" aria-label="FAQ sections">
+            <a href="#faq-about">About WHS Brief</a>
+            <a href="#faq-subscribing">Subscribing</a>
+            <a href="#faq-using">Using WHS Brief</a>
+        </nav>
+
+        <section class="wbd-faq-group" id="faq-about" aria-labelledby="faq-about-head">
+            <h2 id="faq-about-head">About WHS Brief</h2>
+
+            <details class="wbd-faq-item">
+                <summary>What is WHS Brief?</summary>
+                <div class="wbd-faq-answer">
+                    <p>WHS Brief is a weekly update on changes to work health and safety law in Australia and New Zealand. It covers amendments to Acts and regulations, new and revised codes of practice, relevant Australian Standards, commencement dates, proposed changes and notable court decisions.</p>
+                    <p>Each item is tagged as in force, upcoming or proposed, so you can see at a glance what needs action now and what to plan for.</p>
+                </div>
+            </details>
+
+            <details class="wbd-faq-item">
+                <summary>Who is WHS Brief for?</summary>
+                <div class="wbd-faq-answer">
+                    <p>WHS managers and advisers, safety consultants, company officers and directors, HR teams, councils and business owners who need to keep up with WHS law without checking every regulator website themselves.</p>
+                </div>
+            </details>
+
+            <details class="wbd-faq-item">
+                <summary>Which states and territories do you cover?</summary>
+                <div class="wbd-faq-answer">
+                    <p>All of them. We cover the Commonwealth, New South Wales, Victoria, Queensland, Western Australia, South Australia, Tasmania, the ACT and the Northern Territory, plus New Zealand.</p>
+                    <p>Most jurisdictions follow the model WHS laws. Victoria has its own <em>Occupational Health and Safety Act 2004</em>, and Western Australia's <em>Work Health and Safety Act 2020</em> has some differences from the model, so we flag where a change applies only in one place. You can browse changes for one jurisdiction from the links at the bottom of every page.</p>
+                </div>
+            </details>
+
+            <details class="wbd-faq-item">
+                <summary>Where does the information come from?</summary>
+                <div class="wbd-faq-answer">
+                    <p>Official sources. That includes Safe Work Australia, the state and territory WHS regulators, WorkSafe New Zealand, government legislation registers and gazettes, Standards Australia, and published court and tribunal decisions. Each item names its source so you can check the original.</p>
+                </div>
+            </details>
+
+            <details class="wbd-faq-item">
+                <summary>Is WHS Brief legal advice?</summary>
+                <div class="wbd-faq-answer">
+                    <p>No. WHS Brief is general information to help you stay informed. It isn't legal advice and doesn't replace the legislation itself. Always check the official source before you act, and get professional advice for your own situation.</p>
+                </div>
+            </details>
+        </section>
+
+        <section class="wbd-faq-group" id="faq-subscribing" aria-labelledby="faq-subscribing-head">
+            <h2 id="faq-subscribing-head">Subscribing</h2>
+
+            <details class="wbd-faq-item">
+                <summary>Is WHS Brief free?</summary>
+                <div class="wbd-faq-answer">
+                    <p>There's a free subscription and a paid one.</p>
+                    <p><strong>Free subscribers</strong> get the weekly email summary of WHS changes, our blog articles, the full Change Tracker, and our free WHS template pack (WHS policy, risk assessment, SWMS and incident register).</p>
+                    <p><strong>Paid subscribers</strong> also get the full weekly brief with analysis of what each change means for you, the Monthly WHS Industry Brief, the complete Change Register by jurisdiction, and a dated archive of every brief.</p>
+                </div>
+            </details>
+
+            <details class="wbd-faq-item">
+                <summary>How much does a paid subscription cost?</summary>
+                <div class="wbd-faq-answer">
+                    <p>Current prices are shown when you <a href="#/portal/signup" data-portal="signup">choose a plan</a>. Prices are in Australian dollars.</p>
+                </div>
+            </details>
+
+            <details class="wbd-faq-item">
+                <summary>How do I subscribe?</summary>
+                <div class="wbd-faq-answer">
+                    <p>Select <a href="#/portal/signup" data-portal="signup">Subscribe</a>, enter your name and email address, then click the link in the confirmation email we send you. You can start on the free plan and upgrade at any time.</p>
+                </div>
+            </details>
+
+            <details class="wbd-faq-item">
+                <summary>How do I unsubscribe or cancel?</summary>
+                <div class="wbd-faq-answer">
+                    <p>Every email has an unsubscribe link at the bottom. To cancel a paid subscription, sign in and open <a href="#/portal/account" data-portal="account">your account</a>. You keep paid access until the end of the period you've already paid for.</p>
+                </div>
+            </details>
+
+            <details class="wbd-faq-item">
+                <summary>Can I forward WHS Brief to a colleague?</summary>
+                <div class="wbd-faq-answer">
+                    <p>Yes, forwarding the odd email to a colleague is fine, and we'd encourage them to subscribe so they get their own copy. Please don't republish paid content or share your login.</p>
+                </div>
+            </details>
+        </section>
+
+        <section class="wbd-faq-group" id="faq-using" aria-labelledby="faq-using-head">
+            <h2 id="faq-using-head">Using WHS Brief</h2>
+
+            <details class="wbd-faq-item">
+                <summary>What's the difference between the Change Tracker and the Change Register?</summary>
+                <div class="wbd-faq-answer">
+                    <p>The <a href="{{@site.url}}/tracker/">Change Tracker</a> is a quick list of every change we've covered in the last 12 months, with the headline, date and status. Anyone can see the latest items, and signing in (free) shows the full list.</p>
+                    <p>The <a href="{{@site.url}}/register/">Change Register</a> is for paid subscribers. It has the full detail for each change, grouped by jurisdiction.</p>
+                </div>
+            </details>
+
+            <details class="wbd-faq-item">
+                <summary>Can WHS Brief help officers meet their due diligence duty?</summary>
+                <div class="wbd-faq-answer">
+                    <p>It can help. Under section 27 of the model <em>Work Health and Safety Act 2011</em>, officers must take reasonable steps to gain and keep up to date their knowledge of WHS matters. A weekly brief, with a dated archive of what changed and when, is a practical way to do that and to show you did it.</p>
+                    <p>Victoria's officer duties sit in the <em>Occupational Health and Safety Act 2004</em> (Vic), which is being reformed. Reading WHS Brief is one reasonable step, not the whole duty.</p>
+                </div>
+            </details>
+
+            <details class="wbd-faq-item">
+                <summary>Does WHS Brief help with ISO 45001?</summary>
+                <div class="wbd-faq-answer">
+                    <p>Yes. AS/NZS ISO 45001:2018 asks organisations to identify the legal requirements that apply to them and keep that up to date (clause 6.1.3), then evaluate compliance (clause 9.1.2). WHS Brief gives you a dated record of legal changes to feed into your legal register.</p>
+                </div>
+            </details>
+
+            <details class="wbd-faq-item">
+                <summary>How often is WHS Brief published?</summary>
+                <div class="wbd-faq-answer">
+                    <p>The WHS Brief comes out weekly. Paid subscribers also get the Monthly WHS Industry Brief. Blog articles on prosecutions, regulator activity and practical compliance are published throughout the week.</p>
+                </div>
+            </details>
+        </section>
+
+        {{#if html}}
+            <div class="wbd-faq-extra gh-content">
+                {{content}}
+            </div>
+        {{/if}}
+
+        {{#unless @member.paid}}
+            <div class="wbd-tracker-cta wbd-faq-cta">
+                <p class="wbd-tracker-cta-head">Stay across every WHS change</p>
+                <p class="wbd-tracker-cta-body">{{#if @member}}Upgrade for the full weekly brief with analysis, the Monthly Industry Brief and the complete Change Register.{{else}}Get the weekly summary of WHS changes across Australia and New Zealand. It's free to start.{{/if}}</p>
+                {{#if @member}}
+                    <a class="wbd-tracker-cta-btn" href="#/portal/account/plans" data-portal="account/plans">See paid plans</a>
+                {{else}}
+                    <a class="wbd-tracker-cta-btn" href="#/portal/signup" data-portal="signup">Subscribe</a>
+                {{/if}}
+            </div>
+        {{/unless}}
+    </div>
+
+</div>
+</main>
+{{/post}}
+
+<script type="application/ld+json">
+{
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+        {
+            "@type": "Question",
+            "name": "What is WHS Brief?",
+            "acceptedAnswer": {"@type": "Answer", "text": "WHS Brief is a weekly update on changes to work health and safety law in Australia and New Zealand. It covers amendments to Acts and regulations, new and revised codes of practice, relevant Australian Standards, commencement dates, proposed changes and notable court decisions. Each item is tagged as in force, upcoming or proposed, so you can see at a glance what needs action now and what to plan for."}
+        },
+        {
+            "@type": "Question",
+            "name": "Who is WHS Brief for?",
+            "acceptedAnswer": {"@type": "Answer", "text": "WHS managers and advisers, safety consultants, company officers and directors, HR teams, councils and business owners who need to keep up with WHS law without checking every regulator website themselves."}
+        },
+        {
+            "@type": "Question",
+            "name": "Which states and territories do you cover?",
+            "acceptedAnswer": {"@type": "Answer", "text": "All of them. We cover the Commonwealth, New South Wales, Victoria, Queensland, Western Australia, South Australia, Tasmania, the ACT and the Northern Territory, plus New Zealand. Most jurisdictions follow the model WHS laws. Victoria has its own Occupational Health and Safety Act 2004, and Western Australia's Work Health and Safety Act 2020 has some differences from the model, so we flag where a change applies only in one place. You can browse changes for one jurisdiction from the links at the bottom of every page."}
+        },
+        {
+            "@type": "Question",
+            "name": "Where does the information come from?",
+            "acceptedAnswer": {"@type": "Answer", "text": "Official sources. That includes Safe Work Australia, the state and territory WHS regulators, WorkSafe New Zealand, government legislation registers and gazettes, Standards Australia, and published court and tribunal decisions. Each item names its source so you can check the original."}
+        },
+        {
+            "@type": "Question",
+            "name": "Is WHS Brief legal advice?",
+            "acceptedAnswer": {"@type": "Answer", "text": "No. WHS Brief is general information to help you stay informed. It isn't legal advice and doesn't replace the legislation itself. Always check the official source before you act, and get professional advice for your own situation."}
+        },
+        {
+            "@type": "Question",
+            "name": "Is WHS Brief free?",
+            "acceptedAnswer": {"@type": "Answer", "text": "There's a free subscription and a paid one. Free subscribers get the weekly email summary of WHS changes, our blog articles, the full Change Tracker, and our free WHS template pack (WHS policy, risk assessment, SWMS and incident register). Paid subscribers also get the full weekly brief with analysis of what each change means for you, the Monthly WHS Industry Brief, the complete Change Register by jurisdiction, and a dated archive of every brief."}
+        },
+        {
+            "@type": "Question",
+            "name": "How much does a paid subscription cost?",
+            "acceptedAnswer": {"@type": "Answer", "text": "Current prices are shown when you choose a plan. Prices are in Australian dollars."}
+        },
+        {
+            "@type": "Question",
+            "name": "How do I subscribe?",
+            "acceptedAnswer": {"@type": "Answer", "text": "Select Subscribe, enter your name and email address, then click the link in the confirmation email we send you. You can start on the free plan and upgrade at any time."}
+        },
+        {
+            "@type": "Question",
+            "name": "How do I unsubscribe or cancel?",
+            "acceptedAnswer": {"@type": "Answer", "text": "Every email has an unsubscribe link at the bottom. To cancel a paid subscription, sign in and open your account. You keep paid access until the end of the period you've already paid for."}
+        },
+        {
+            "@type": "Question",
+            "name": "Can I forward WHS Brief to a colleague?",
+            "acceptedAnswer": {"@type": "Answer", "text": "Yes, forwarding the odd email to a colleague is fine, and we'd encourage them to subscribe so they get their own copy. Please don't republish paid content or share your login."}
+        },
+        {
+            "@type": "Question",
+            "name": "What's the difference between the Change Tracker and the Change Register?",
+            "acceptedAnswer": {"@type": "Answer", "text": "The Change Tracker is a quick list of every change we've covered in the last 12 months, with the headline, date and status. Anyone can see the latest items, and signing in (free) shows the full list. The Change Register is for paid subscribers. It has the full detail for each change, grouped by jurisdiction."}
+        },
+        {
+            "@type": "Question",
+            "name": "Can WHS Brief help officers meet their due diligence duty?",
+            "acceptedAnswer": {"@type": "Answer", "text": "It can help. Under section 27 of the model Work Health and Safety Act 2011, officers must take reasonable steps to gain and keep up to date their knowledge of WHS matters. A weekly brief, with a dated archive of what changed and when, is a practical way to do that and to show you did it. Victoria's officer duties sit in the Occupational Health and Safety Act 2004 (Vic), which is being reformed. Reading WHS Brief is one reasonable step, not the whole duty."}
+        },
+        {
+            "@type": "Question",
+            "name": "Does WHS Brief help with ISO 45001?",
+            "acceptedAnswer": {"@type": "Answer", "text": "Yes. AS/NZS ISO 45001:2018 asks organisations to identify the legal requirements that apply to them and keep that up to date (clause 6.1.3), then evaluate compliance (clause 9.1.2). WHS Brief gives you a dated record of legal changes to feed into your legal register."}
+        },
+        {
+            "@type": "Question",
+            "name": "How often is WHS Brief published?",
+            "acceptedAnswer": {"@type": "Answer", "text": "The WHS Brief comes out weekly. Paid subscribers also get the Monthly WHS Industry Brief. Blog articles on prosecutions, regulator activity and practical compliance are published throughout the week."}
+        }
+    ]
+}
+</script>
