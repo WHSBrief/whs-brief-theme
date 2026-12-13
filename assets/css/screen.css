@@ -4150,6 +4150,7 @@ html.dark-mode .tracker-post-cta-head {
 /* ------------------------------------------------------------------ */
 
 .whs-brief-doc .wbd-faq-group {
+    margin-top: 2.4rem;
     margin-bottom: 3.2rem;
     scroll-margin-top: 8rem;
 }
